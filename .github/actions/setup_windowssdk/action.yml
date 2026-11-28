@@ -12,7 +12,7 @@ runs:
       if: ${{ inputs.host_platform == 'windows' }}
       shell: pwsh
       run: |
-        winget install --id "Microsoft.WindowsSDK.10.0.${{ inputs.version }}" --exact --silent --accept-package-agreements --accept-source-agreements
+        winget install --id "Microsoft.WindowsSDK.10.0.${{ inputs.version }}" --exact --source winget --accept-source-agreements --disable-interactivity --silent --accept-package-agreements --force
     - name: check
       if: ${{ inputs.host_platform == 'windows' }}
       shell: pwsh
