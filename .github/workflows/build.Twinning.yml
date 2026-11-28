@@ -34,9 +34,9 @@ jobs:
       ${{ fromJSON('{
         "windows.amd64": "windows-2025-vs2026",
         "linux.amd64": "ubuntu-24.04",
-        "macintosh.arm64": "macos-26",
+        "macintosh.arm64": "macos-27",
         "android.arm64": "windows-2025-vs2026",
-        "iphone.arm64": "macos-26",
+        "iphone.arm64": "macos-27",
       }')[inputs.target_platform] }}
     steps:
       - name: check out
@@ -93,7 +93,7 @@ jobs:
         uses: ./.github/actions/setup_xcode
         with:
           host_platform: ${{ env.host_platform }}
-          version: '26.5'
+          version: '27.2'
       - name: setup appimagetool
         if: ${{ inputs.target_platform == 'linux.amd64' }}
         uses: ./.github/actions/setup_appimagetool
