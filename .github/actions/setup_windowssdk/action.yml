@@ -10,11 +10,19 @@ runs:
   steps:
     - name: install
       if: ${{ inputs.host_platform == 'windows' }}
+      uses: GuillaumeFalourd/setup-windows10-sdk-action@v2.4
+      with:
+        sdk-version: ${{ inputs.version }}
+    - name: install
+      if: ${{ inputs.host_platform == 'windows' }}
       shell: pwsh
       run: |
-        winget install --id "Microsoft.WindowsSDK.10.0.${{ inputs.version }}" --exact --source winget --accept-source-agreements --disable-interactivity --silent --accept-package-agreements --force
+        Add-Content -Encoding utf8 -Path $env:GITHUB_PATH -Value "C:/Program Files (x86)/Windows Kits/10/bin/10.0.${{ inputs.version }}.0/x64"
     - name: check
       if: ${{ inputs.host_platform == 'windows' }}
       shell: pwsh
       run: |
-        Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\Include\10.0.${{ inputs.version }}.0"
+        mt /?
+        makepri /?
+        makeappx /?
+        signtool /?

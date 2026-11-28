@@ -34,9 +34,9 @@ jobs:
       ${{ fromJSON('{
         "windows.amd64": "windows-2025-vs2026",
         "linux.amd64": "ubuntu-24.04",
-        "macintosh.arm64": "macos-27",
+        "macintosh.arm64": "xcode-27",
         "android.arm64": "windows-2025-vs2026",
-        "iphone.arm64": "macos-27",
+        "iphone.arm64": "xcode-27",
       }')[inputs.target_platform] }}
     steps:
       - name: check out
@@ -54,7 +54,7 @@ jobs:
         uses: ./.github/actions/setup_windowssdk
         with:
           host_platform: ${{ env.host_platform }}
-          version: '28000'
+          version: '26100'
       - name: setup android-sdk
         if: ${{ inputs.target_platform == 'android.arm64' }}
         uses: ./.github/actions/setup_androidsdk
