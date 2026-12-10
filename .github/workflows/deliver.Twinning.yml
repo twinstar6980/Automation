@@ -34,6 +34,10 @@ on:
         required: true
         type: boolean
         default: true
+      build_web_wasm64:
+        required: true
+        type: boolean
+        default: true
       publish_release:
         required: true
         type: boolean
@@ -111,6 +115,17 @@ jobs:
       enable_signing: ${{ inputs.enable_signing }}
       target_platform: iphone.arm64
     secrets: inherit
+  build_web_wasm64:
+    if: ${{ inputs.build_web_wasm64 }}
+    needs:
+      - check
+    uses: ./.github/workflows/build.Twinning.yml
+    with:
+      repository_url: ${{ inputs.repository_url }}
+      expect_commit: ${{ inputs.expect_commit }}
+      enable_signing: ${{ inputs.enable_signing }}
+      target_platform: web.wasm64
+    secrets: inherit
   publish:
     if: ${{ !failure() && inputs.publish_release }}
     needs:
@@ -119,6 +134,7 @@ jobs:
       - build_macintosh_arm64
       - build_android_arm64
       - build_iphone_arm64
+      - build_web_wasm64
     uses: ./.github/workflows/publish.yml
     with:
       publish_release: ${{ inputs.publish_release }}
