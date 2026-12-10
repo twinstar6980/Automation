@@ -51,6 +51,13 @@ jobs:
         with:
           host_platform: ${{ env.host_platform }}
           version: '3.15.2'
+      - name: setup llvm
+        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'iphone.arm64' }}
+        uses: ./.github/actions/setup_llvm
+        with:
+          host_platform: ${{ env.host_platform }}
+          version: '23'
+          windows_version: '23.1.6-20261117'
       - name: setup xmake
         if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
         uses: ./.github/actions/setup_xmake
@@ -89,13 +96,6 @@ jobs:
         with:
           host_platform: ${{ env.host_platform }}
           version: '7.0.4'
-      - name: setup llvm
-        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'iphone.arm64' }}
-        uses: ./.github/actions/setup_llvm
-        with:
-          host_platform: ${{ env.host_platform }}
-          version: '23'
-          windows_version: '23.1.6-20261117'
       - name: setup xcode
         if: ${{ inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'iphone.arm64' }}
         uses: ./.github/actions/setup_xcode
