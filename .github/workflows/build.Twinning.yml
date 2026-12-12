@@ -57,7 +57,7 @@ jobs:
         with:
           host_platform: ${{ env.host_platform }}
           version: '23'
-          windows_version: '23.1.6-20261117'
+          windows_version: '23.1.7-20261202'
       - name: setup windows-sdk
         if: ${{ inputs.target_platform == 'windows.amd64' }}
         uses: ./.github/actions/setup_windowssdk
@@ -89,7 +89,7 @@ jobs:
         uses: ./.github/actions/setup_xmake
         with:
           host_platform: ${{ env.host_platform }}
-          version: '3.1.2'
+          version: '3.1.3'
       - name: setup nodejs
         if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
         uses: ./.github/actions/setup_nodejs
