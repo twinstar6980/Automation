@@ -9,6 +9,11 @@ runs:
   using: composite
   steps:
     - name: install
+      if: ${{ inputs.host_platform == 'windows' }}
+      shell: pwsh
+      run: |
+        choco install unzip -y
+    - name: install
       if: ${{ inputs.host_platform == 'windows' || inputs.host_platform == 'linux' || inputs.host_platform == 'macintosh' }}
       uses: subosito/flutter-action@v2
       with:

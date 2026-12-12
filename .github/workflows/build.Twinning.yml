@@ -25,9 +25,9 @@ env:
       "windows.amd64": "windows",
       "linux.amd64": "linux",
       "macintosh.arm64": "macintosh",
-      "android.arm64": "windows",
+      "android.arm64": "linux",
       "iphone.arm64": "macintosh",
-      "web.wasm64": "windows",
+      "web.wasm64": "linux",
     }')[inputs.target_platform] }}
 jobs:
   main:
@@ -36,9 +36,9 @@ jobs:
         "windows.amd64": "windows-2025-vs2026",
         "linux.amd64": "ubuntu-24.04",
         "macintosh.arm64": "xcode-27",
-        "android.arm64": "windows-2025-vs2026",
+        "android.arm64": "ubuntu-24.04",
         "iphone.arm64": "xcode-27",
-        "web.wasm64": "windows-2025-vs2026",
+        "web.wasm64": "ubuntu-24.04",
       }')[inputs.target_platform] }}
     steps:
       - name: check out
@@ -58,24 +58,6 @@ jobs:
           host_platform: ${{ env.host_platform }}
           version: '23'
           windows_version: '23.1.6-20261117'
-      - name: setup xmake
-        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
-        uses: ./.github/actions/setup_xmake
-        with:
-          host_platform: ${{ env.host_platform }}
-          version: '3.1.2'
-      - name: setup nodejs
-        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
-        uses: ./.github/actions/setup_nodejs
-        with:
-          host_platform: ${{ env.host_platform }}
-          version: '26.12.1'
-      - name: setup flutter
-        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
-        uses: ./.github/actions/setup_flutter
-        with:
-          host_platform: ${{ env.host_platform }}
-          version: '3.50.1'
       - name: setup windows-sdk
         if: ${{ inputs.target_platform == 'windows.amd64' }}
         uses: ./.github/actions/setup_windowssdk
@@ -102,6 +84,24 @@ jobs:
         with:
           host_platform: ${{ env.host_platform }}
           version: '27.2'
+      - name: setup xmake
+        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
+        uses: ./.github/actions/setup_xmake
+        with:
+          host_platform: ${{ env.host_platform }}
+          version: '3.1.2'
+      - name: setup nodejs
+        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
+        uses: ./.github/actions/setup_nodejs
+        with:
+          host_platform: ${{ env.host_platform }}
+          version: '26.12.1'
+      - name: setup flutter
+        if: ${{ inputs.target_platform == 'windows.amd64' || inputs.target_platform == 'linux.amd64' || inputs.target_platform == 'macintosh.arm64' || inputs.target_platform == 'android.arm64' || inputs.target_platform == 'iphone.arm64' || inputs.target_platform == 'web.wasm64' }}
+        uses: ./.github/actions/setup_flutter
+        with:
+          host_platform: ${{ env.host_platform }}
+          version: '3.50.3'
       - name: setup appimagetool
         if: ${{ inputs.target_platform == 'linux.amd64' }}
         uses: ./.github/actions/setup_appimagetool
